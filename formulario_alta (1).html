@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solicitud de Alta · tSpoonLab</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Spline+Sans:wght@400;500;600;700&display=swap');
+
+  :root{
+    --ink:#16202b; --ink-soft:#5b6875; --line:#e4e8ec; --line-strong:#cfd6dd;
+    --bg:#f6f7f5; --card:#ffffff; --navy:#1f3864; --blue:#2e75b6; --blue-soft:#eaf2fb;
+    --amber:#b8860b; --amber-bg:#fdf6e3; --green:#2f7d4f; --green-bg:#e8f4ec;
+    --red:#c0392b; --red-bg:#fceae8; --radius:14px;
+    --shadow:0 1px 2px rgba(16,32,43,.04), 0 8px 24px rgba(16,32,43,.06);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Spline Sans',sans-serif;
+    background:radial-gradient(1200px 500px at 85% -10%, #eef3ee 0%, transparent 60%),var(--bg);
+    color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;padding:0 0 80px;
+  }
+  header{background:var(--navy);color:#fff;padding:30px 0 26px;border-bottom:3px solid var(--blue)}
+  .wrap{max-width:780px;margin:0 auto;padding:0 24px}
+  .brand{font-size:13px;letter-spacing:.18em;text-transform:uppercase;opacity:.7;font-weight:600}
+  header h1{font-family:'Fraunces',serif;font-weight:500;font-size:33px;margin-top:6px;letter-spacing:-.01em}
+  header p{opacity:.82;margin-top:6px;font-size:14.5px;max-width:580px}
+  .demo-flag{display:inline-flex;align-items:center;gap:7px;margin-top:16px;background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.22);padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:500}
+  .demo-flag::before{content:"";width:7px;height:7px;border-radius:50%;background:#7fd1a0}
+
+  main{max-width:780px;margin:30px auto 0;padding:0 24px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:26px 28px;margin-bottom:20px}
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:4px}
+  .sec-num{font-family:'Fraunces',serif;font-size:14px;font-weight:600;color:#fff;background:var(--blue);
+    width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex:none;transform:translateY(2px)}
+  .sec-title{font-family:'Fraunces',serif;font-size:22px;font-weight:500;letter-spacing:-.01em}
+  .sec-desc{color:var(--ink-soft);font-size:14px;margin:2px 0 22px 42px}
+
+  .field{margin-bottom:20px}.field:last-child{margin-bottom:0}
+  label.q{display:block;font-weight:600;font-size:14.5px;margin-bottom:8px}
+  label.q .req{color:var(--red);margin-left:3px}
+  .hint{color:var(--ink-soft);font-size:12.8px;font-weight:400;margin-top:-4px;margin-bottom:8px}
+  input[type=text],input[type=email],input[type=tel],input[type=number],select,textarea{
+    width:100%;font-family:inherit;font-size:14.5px;color:var(--ink);background:#fcfdfd;
+    border:1.5px solid var(--line-strong);border-radius:9px;padding:11px 13px;
+    transition:border-color .15s, box-shadow .15s, background .15s}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px var(--blue-soft)}
+  input.bad,select.bad{border-color:var(--red);background:var(--red-bg)}
+  .err{color:var(--red);font-size:12.5px;margin-top:5px;display:none;font-weight:500}
+  .err.show{display:block}
+
+  .chips{display:flex;flex-wrap:wrap;gap:9px}
+  .chip{position:relative}
+  .chip input{position:absolute;opacity:0;inset:0;cursor:pointer}
+  .chip span{display:block;padding:9px 15px;border:1.5px solid var(--line-strong);border-radius:999px;
+    font-size:14px;cursor:pointer;background:#fff;transition:all .14s;user-select:none}
+  .chip input:checked + span{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:0 3px 10px rgba(31,56,100,.22)}
+  .chip input:focus-visible + span{box-shadow:0 0 0 3px var(--blue-soft)}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:560px){.grid2{grid-template-columns:1fr}}
+
+  .callout{border-left:4px solid var(--amber);background:var(--amber-bg);border-radius:8px;
+    padding:13px 16px;font-size:13.6px;color:#6b5310;display:flex;gap:10px;align-items:flex-start;margin-top:14px}
+  .callout b{color:#5a4609}
+
+  .drop{border:1.5px dashed var(--line-strong);border-radius:11px;padding:16px;display:flex;
+    align-items:center;gap:14px;background:#fcfdfd;transition:all .15s;cursor:pointer}
+  .drop:hover{border-color:var(--blue);background:var(--blue-soft)}
+  .drop.has{border-style:solid;border-color:var(--green);background:var(--green-bg)}
+  .drop.bad{border-color:var(--red);background:var(--red-bg)}
+  .drop input{display:none}
+  .drop .ic{width:40px;height:40px;border-radius:9px;background:var(--blue-soft);color:var(--navy);
+    display:flex;align-items:center;justify-content:center;font-size:18px;flex:none}
+  .drop.has .ic{background:#cde9d6;color:var(--green)}
+  .drop .dtxt{flex:1;min-width:0}
+  .drop .dtxt b{display:block;font-size:14px}
+  .drop .dtxt small{color:var(--ink-soft);font-size:12.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .drop .ext{font-size:11.5px;color:var(--ink-soft);font-weight:600}
+
+  .check{display:flex;align-items:center;gap:11px;padding:13px 15px;border:1.5px solid var(--line-strong);
+    border-radius:10px;cursor:pointer;background:#fcfdfd;transition:all .14s}
+  .check:hover{border-color:var(--blue)}
+  .check input{width:19px;height:19px;accent-color:var(--green);flex:none;cursor:pointer}
+  .check.on{border-color:var(--green);background:var(--green-bg)}
+  .check span{font-size:14.3px;font-weight:500}
+
+  /* CECO blocks */
+  .ceco{border:1.5px solid var(--line-strong);border-radius:11px;padding:15px 16px;margin-bottom:11px;background:#fcfdfd}
+  .ceco-head{display:flex;align-items:center;gap:9px;margin-bottom:11px}
+  .ceco-tag{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#fff;
+    background:var(--blue);border-radius:6px;padding:3px 9px}
+  .ceco-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:560px){.ceco-grid{grid-template-columns:1fr}}
+  .ceco-grid .sub{font-size:12px;color:var(--ink-soft);font-weight:600;margin-bottom:5px;display:block}
+  .share-wrap{margin-top:11px;display:none}
+  .share-wrap.show{display:block}
+
+  .submit-row{display:flex;gap:14px;align-items:center;margin-top:8px;flex-wrap:wrap}
+  .btn-primary{background:var(--navy);color:#fff;border:none;border-radius:10px;font-family:inherit;
+    font-size:15.5px;font-weight:600;padding:14px 30px;cursor:pointer;
+    transition:transform .12s, box-shadow .12s, background .14s;box-shadow:0 4px 14px rgba(31,56,100,.25)}
+  .btn-primary:hover{background:#172c4e;transform:translateY(-1px);box-shadow:0 6px 18px rgba(31,56,100,.32)}
+  .submit-note{font-size:13px;color:var(--ink-soft)}
+
+  .preview{background:#0f1822;color:#dfe6ee;border-radius:var(--radius);overflow:hidden;
+    border:1px solid #1d2b3a;display:none}
+  .preview.show{display:block;animation:rise .4s ease}
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  .preview-bar{background:#16242f;padding:13px 20px;display:flex;align-items:center;gap:10px;
+    border-bottom:1px solid #223344;font-size:13px;color:#8fa3b5}
+  .preview-bar .dot{width:10px;height:10px;border-radius:50%}
+  .dot.g{background:#7fd1a0}.dot.y{background:#e8c468}.dot.r{background:#e08580}
+  .preview-body{padding:24px 26px;font-size:14px}
+  .mail-meta{border-bottom:1px solid #223344;padding-bottom:14px;margin-bottom:16px}
+  .mail-meta .ml{color:#7e93a6;display:inline-block;width:80px}
+  .mail-subject{color:#fff;font-weight:600;font-size:15.5px}
+  .blk{margin-bottom:16px}
+  .blk h4{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#6fa8dc;margin-bottom:7px;font-weight:600}
+  .kv{display:grid;grid-template-columns:180px 1fr;gap:4px 14px;font-size:13.8px}
+  .kv dt{color:#8fa3b5}.kv dd{color:#eef3f8}
+  .att{display:flex;gap:8px;flex-wrap:wrap}
+  .att span{background:#1d3a5c;color:#cfe2f7;border:1px solid #2b557f;border-radius:7px;padding:5px 11px;font-size:12.8px}
+  .ulist{list-style:none;font-size:13.6px}
+  .ulist li{padding:5px 0;border-bottom:1px dashed #223344;display:flex;justify-content:space-between;gap:12px}
+  .ulist li:last-child{border-bottom:none}
+  .ulist .um{color:#8fa3b5}
+  .copy-btn{background:#1d3a5c;color:#cfe2f7;border:1px solid #2b557f;border-radius:8px;padding:9px 16px;
+    font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer;margin-top:6px}
+  .copy-btn:hover{background:#244a73}
+  .foot{max-width:780px;margin:26px auto 0;padding:0 24px;color:var(--ink-soft);font-size:12.5px;text-align:center}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand">tSpoonLab · Soporte</div>
+    <h1>Solicitud de Alta de Licencia</h1>
+    <p>Formulario único para Comercial. Sustituye al correo-plantilla de copia-pega: los datos llegan a Soporte estructurados y validados, con el CSV, contrato y presupuesto adjuntos.</p>
+    <div class="demo-flag">Prototipo de demostración — las respuestas no se envían</div>
+  </div>
+</header>
+
+<main>
+  <div class="card">
+    <div class="sec-head"><div class="sec-num">1</div><div class="sec-title">Tipo de alta</div></div>
+    <div class="sec-desc">Qué se está dando de alta.</div>
+    <div class="field">
+      <label class="q">Tipo de operación <span class="req">*</span></label>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="tipo" value="Nueva cuenta" checked><span>Nueva cuenta</span></label>
+        <label class="chip"><input type="radio" name="tipo" value="Nuevo centro de coste"><span>Nuevo CECO</span></label>
+        <label class="chip"><input type="radio" name="tipo" value="Nuevo libro de recetas"><span>Nuevo libro de recetas</span></label>
+        <label class="chip"><input type="radio" name="tipo" value="Upselling de servicio"><span>Upselling de servicio</span></label>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-head"><div class="sec-num">2</div><div class="sec-title">Cliente y contacto</div></div>
+    <div class="sec-desc">Datos de la persona y la sociedad.</div>
+    <div class="grid2">
+      <div class="field">
+        <label class="q" for="cliente">Nombre del cliente <span class="req">*</span></label>
+        <input type="text" id="cliente" placeholder="Ej. Elisabet Mas" data-req data-cap>
+        <div class="err" data-for="cliente">Campo obligatorio.</div>
+      </div>
+      <div class="field">
+        <label class="q" for="sociedad">Nombre de sociedad (fiscal) <span class="req">*</span></label>
+        <input type="text" id="sociedad" placeholder="Ej. Elix Kitchen SL" data-req>
+        <div class="err" data-for="sociedad">Campo obligatorio.</div>
+      </div>
+      <div class="field">
+        <label class="q" for="tel">Teléfono de contacto <span class="req">*</span></label>
+        <input type="tel" id="tel" placeholder="Ej. 619336399" data-req>
+        <div class="err" data-for="tel">Campo obligatorio.</div>
+      </div>
+      <div class="field">
+        <label class="q" for="mailForm">Mail para las formaciones <span class="req">*</span></label>
+        <input type="email" id="mailForm" placeholder="correo@dominio.com" data-req data-lower>
+        <div class="err" data-for="mailForm">Correo no válido.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-head"><div class="sec-num">3</div><div class="sec-title">Cuenta y configuración</div></div>
+    <div class="sec-desc">Especificaciones técnicas que aplicará Soporte.</div>
+    <div class="grid2">
+      <div class="field">
+        <label class="q" for="cuenta">Nombre de la cuenta <span class="req">*</span></label>
+        <div class="hint">Tal como debe figurar en tSpoonHub.</div>
+        <input type="text" id="cuenta" placeholder="Ej. elixkitchen" data-req>
+        <div class="err" data-for="cuenta">Campo obligatorio.</div>
+      </div>
+      <div class="field">
+        <label class="q" for="nCecos">Nº de centros de coste <span class="req">*</span></label>
+        <div class="hint">Se generará un bloque por cada CECO.</div>
+        <input type="number" id="nCecos" min="1" max="20" value="1" data-req>
+        <div class="err" data-for="nCecos">Debe ser 1 o más.</div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="q">Centros de coste y libros de recetas <span class="req">*</span></label>
+      <div class="hint">Indica el nombre de cada CECO y si tiene libro propio o comparte el de otro.</div>
+      <div id="cecoList"></div>
+    </div>
+
+    <div class="field">
+      <label class="q">Tipo de licencia <span class="req">*</span></label>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="lic" value="Profesional" checked><span>Profesional</span></label>
+        <label class="chip"><input type="radio" name="lic" value="Premium"><span>Premium</span></label>
+        <label class="chip"><input type="radio" name="lic" value="Premium Buffets"><span>Premium Buffets</span></label>
+        <label class="chip"><input type="radio" name="lic" value="Enterprise"><span>Enterprise</span></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="q">Servicio de reconocimiento <span class="req">*</span></label>
+      <div class="hint">Selecciona uno solo.</div>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="serv" value="OCR" checked><span>OCR</span></label>
+        <label class="chip"><input type="radio" name="serv" value="Eagle AI"><span>Eagle AI</span></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="q">tSpoonFast <span class="req">*</span></label>
+      <div class="hint">App móvil operativa (versión completa).</div>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="fast" value="Sí"><span>Sí</span></label>
+        <label class="chip"><input type="radio" name="fast" value="No" checked><span>No</span></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="q">¿Quieren base de datos? <span class="req">*</span></label>
+      <div class="chips" style="padding-top:4px">
+        <label class="chip"><input type="radio" name="bbdd" value="Sí"><span>Sí</span></label>
+        <label class="chip"><input type="radio" name="bbdd" value="No" checked><span>No (genérica)</span></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="q">Pack de formación <span class="req">*</span></label>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="form" value="Sin formación"><span>Sin formación</span></label>
+        <label class="chip"><input type="radio" name="form" value="5 horas" checked><span>5 horas</span></label>
+        <label class="chip"><input type="radio" name="form" value="10 horas"><span>10 horas</span></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="q">Pre-carga</label>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="precarga" value="No" checked><span>No</span></label>
+        <label class="chip"><input type="radio" name="precarga" value="Con mapeo"><span>Con mapeo</span></label>
+        <label class="chip"><input type="radio" name="precarga" value="Volcado .xls"><span>Volcado .xls</span></label>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-head"><div class="sec-num">4</div><div class="sec-title">Atribución comercial</div></div>
+    <div class="sec-desc">Para seguimiento interno. El comisionista es opcional.</div>
+    <div class="grid2">
+      <div class="field">
+        <label class="q" for="lleva">Cuenta que lleva originalmente <span class="req">*</span></label>
+        <input type="text" id="lleva" placeholder="Ej. Elena" data-req data-cap>
+        <div class="err" data-for="lleva">Campo obligatorio.</div>
+      </div>
+      <div class="field">
+        <label class="q" for="comisionista">Comisionista</label>
+        <input type="text" id="comisionista" placeholder="Ej. Pipo (opcional)" data-cap>
+      </div>
+    </div>
+    <div class="field">
+      <label class="q" for="tags">Tags</label>
+      <div class="hint">Separadas con / como en el correo actual.</div>
+      <input type="text" id="tags" placeholder="Ej. elixkitchen / comisionista Pipo">
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-head"><div class="sec-num">5</div><div class="sec-title">Documentos adjuntos</div></div>
+    <div class="sec-desc">El CSV trae los usuarios. Contrato y presupuesto, para que Soporte verifique sin pedirlos.</div>
+
+    <div class="field">
+      <label class="q">CSV de usuarios <span class="req">*</span></label>
+      <label class="drop" id="dropCsv">
+        <div class="ic">CSV</div>
+        <div class="dtxt"><b>Haz clic para subir el CSV</b><small>Aún sin archivo</small></div>
+        <div class="ext">.csv</div>
+        <input type="file" accept=".csv" data-doc="CSV">
+      </label>
+      <div class="err" data-for="dropCsv">Adjunta el CSV de usuarios.</div>
+    </div>
+
+    <div class="grid2">
+      <div class="field">
+        <label class="q">Contrato <span class="req">*</span></label>
+        <label class="drop" id="dropContrato">
+          <div class="ic">PDF</div>
+          <div class="dtxt"><b>Subir contrato</b><small>Aún sin archivo</small></div>
+          <div class="ext">.pdf</div>
+          <input type="file" accept=".pdf" data-doc="Contrato">
+        </label>
+        <div class="err" data-for="dropContrato">Adjunta el contrato.</div>
+      </div>
+      <div class="field">
+        <label class="q">Presupuesto aceptado <span class="req">*</span></label>
+        <label class="drop" id="dropPresu">
+          <div class="ic">PDF</div>
+          <div class="dtxt"><b>Subir presupuesto</b><small>Aún sin archivo</small></div>
+          <div class="ext">.pdf</div>
+          <input type="file" accept=".pdf" data-doc="Presupuesto">
+        </label>
+        <div class="err" data-for="dropPresu">Adjunta el presupuesto.</div>
+      </div>
+    </div>
+
+    <div class="field" style="margin-top:18px">
+      <label class="check" id="checkHolded">
+        <input type="checkbox" id="holded">
+        <span>Confirmo que he cargado los usuarios en Holded</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-head"><div class="sec-num">6</div><div class="sec-title">Observaciones para Soporte</div></div>
+    <div class="sec-desc">Cualquier matiz que no encaje arriba.</div>
+    <div class="field">
+      <textarea id="obs" rows="3" placeholder="Ej. Cliente de Pipo, por eso 5 horas de soporte…"></textarea>
+    </div>
+  </div>
+
+  <div class="submit-row">
+    <button type="button" class="btn-primary" id="genBtn">Generar resumen del alta</button>
+    <span class="submit-note">Verás exactamente lo que recibiría Soporte.</span>
+  </div>
+
+  <div class="preview" id="preview" style="margin-top:24px">
+    <div class="preview-bar"><span class="dot g"></span><span class="dot y"></span><span class="dot r"></span>&nbsp;&nbsp;Vista previa — Resumen estructurado del alta</div>
+    <div class="preview-body" id="previewBody"></div>
+  </div>
+</main>
+
+<div class="foot">Prototipo para revisión interna · Departamento de Soporte tSpoonLab · v0.2</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+
+document.addEventListener('input', e=>{
+  const t=e.target;
+  if(t.dataset.lower!==undefined) t.value=t.value.toLowerCase().replace(/\s+/g,'');
+  if(t.dataset.cap!==undefined){
+    const p=t.selectionStart;
+    t.value=t.value.replace(/\b\w/g,c=>c.toUpperCase());
+    t.setSelectionRange(p,p);
+  }
+  t.classList.remove('bad');
+  const sib=t.closest('.field')?.querySelector('.err'); if(sib) sib.classList.remove('show');
+  if(t.dataset.ck){ const e=t.parentElement.querySelector('[data-ckerr]'); if(e)e.classList.remove('show'); }
+});
+
+$$('input[name=serv]').forEach(r=>r.addEventListener('change',()=>{}));
+
+const files={};
+$$('.drop input[type=file]').forEach(inp=>{
+  inp.addEventListener('change',()=>{
+    const drop=inp.closest('.drop');
+    const doc=inp.dataset.doc;
+    if(inp.files.length){
+      const f=inp.files[0];
+      files[doc]=f.name;
+      drop.classList.add('has');drop.classList.remove('bad');
+      drop.querySelector('.dtxt b').textContent=doc+' adjuntado';
+      drop.querySelector('.dtxt small').textContent=f.name;
+      drop.closest('.field').querySelector('.err')?.classList.remove('show');
+    }else{
+      delete files[doc];drop.classList.remove('has');
+    }
+  });
+});
+
+$('#holded').addEventListener('change',e=>{
+  $('#checkHolded').classList.toggle('on',e.target.checked);
+});
+
+/* CECO dynamic blocks */
+const cecoList=$('#cecoList');
+function renderCecos(){
+  let n=parseInt($('#nCecos').value,10); if(isNaN(n)||n<1)n=1; if(n>20)n=20;
+  // preserve existing values
+  const prev=[...cecoList.querySelectorAll('.ceco')].map(c=>({
+    nombre:c.querySelector('[data-ck=nombre]').value,
+    libro:(c.querySelector('[data-ck=libro]:checked')||{}).value||'propio',
+    share:(c.querySelector('[data-ck=share]')||{}).value||''
+  }));
+  cecoList.innerHTML='';
+  for(let i=0;i<n;i++){
+    const d=prev[i]||{nombre:'',libro:'propio',share:''};
+    const blk=document.createElement('div');
+    blk.className='ceco';
+    blk.innerHTML=
+      '<div class="ceco-head"><span class="ceco-tag">CECO '+(i+1)+'</span></div>'+
+      '<div class="ceco-grid">'+
+        '<div><span class="sub">Nombre del centro de coste</span>'+
+          '<input type="text" data-ck="nombre" placeholder="Ej. Animal" value="'+d.nombre.replace(/"/g,'&quot;')+'">'+
+          '<div class="err" data-ckerr="nombre">Falta el nombre.</div></div>'+
+        '<div><span class="sub">Libro de recetas</span>'+
+          '<div class="chips">'+
+            '<label class="chip"><input type="radio" name="libro'+i+'" data-ck="libro" value="propio"'+(d.libro==='propio'?' checked':'')+'><span>Libro propio</span></label>'+
+            '<label class="chip"><input type="radio" name="libro'+i+'" data-ck="libro" value="compartido"'+(d.libro==='compartido'?' checked':'')+'><span>Comparte libro</span></label>'+
+          '</div>'+
+          '<div class="share-wrap'+(d.libro==='compartido'?' show':'')+'">'+
+            '<span class="sub" style="margin-top:9px">Comparte el libro con</span>'+
+            '<select data-ck="share"></select>'+
+            '<div class="err" data-ckerr="share">Elige con qué CECO comparte.</div>'+
+          '</div>'+
+        '</div>'+
+      '</div>';
+    cecoList.appendChild(blk);
+  }
+  wireCecos();
+  refreshShareOptions();
+}
+function wireCecos(){
+  cecoList.querySelectorAll('.ceco').forEach(blk=>{
+    blk.querySelectorAll('[data-ck=libro]').forEach(r=>r.addEventListener('change',()=>{
+      const sw=blk.querySelector('.share-wrap');
+      sw.classList.toggle('show', blk.querySelector('[data-ck=libro]:checked').value==='compartido');
+    }));
+    blk.querySelector('[data-ck=nombre]').addEventListener('input',refreshShareOptions);
+  });
+}
+function refreshShareOptions(){
+  const blocks=[...cecoList.querySelectorAll('.ceco')];
+  const names=blocks.map((b,i)=>b.querySelector('[data-ck=nombre]').value.trim()||('CECO '+(i+1)));
+  blocks.forEach((b,i)=>{
+    const sel=b.querySelector('[data-ck=share]'); if(!sel)return;
+    const cur=sel.value;
+    sel.innerHTML='<option value="">— elegir —</option>'+
+      names.map((nm,j)=>j===i?'':'<option value="'+nm.replace(/"/g,'&quot;')+'">'+nm+'</option>').join('');
+    if([...sel.options].some(o=>o.value===cur)) sel.value=cur;
+  });
+}
+$('#nCecos').addEventListener('input',renderCecos);
+renderCecos();
+
+const emailRe=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+function validate(){
+  let ok=true, firstBad=null;
+  $$('[data-req]').forEach(f=>{
+    let bad=!f.value.trim();
+    if(f.type==='number' && Number(f.value)<1) bad=true;
+    if(f.type==='email' && f.value.trim() && !emailRe.test(f.value.trim())) bad=true;
+    f.classList.toggle('bad',bad);
+    const e=f.closest('.field').querySelector('.err'); if(e) e.classList.toggle('show',bad);
+    if(bad){ok=false; firstBad=firstBad||f;}
+  });
+  [['CSV','#dropCsv'],['Contrato','#dropContrato'],['Presupuesto','#dropPresu']].forEach(([doc,sel])=>{
+    if(!files[doc]){
+      ok=false; const d=$(sel); d.classList.add('bad');
+      d.closest('.field').querySelector('.err')?.classList.add('show');
+      firstBad=firstBad||d;
+    }
+  });
+  // CECO blocks
+  cecoList.querySelectorAll('.ceco').forEach(blk=>{
+    const nm=blk.querySelector('[data-ck=nombre]');
+    if(!nm.value.trim()){ nm.classList.add('bad'); blk.querySelector('[data-ckerr=nombre]').classList.add('show'); ok=false; firstBad=firstBad||nm; }
+    const sw=blk.querySelector('.share-wrap');
+    if(sw.classList.contains('show')){
+      const sel=blk.querySelector('[data-ck=share]');
+      if(!sel.value){ sel.classList.add('bad'); blk.querySelector('[data-ckerr=share]').classList.add('show'); ok=false; firstBad=firstBad||sel; }
+    }
+  });
+  if(firstBad) firstBad.scrollIntoView({behavior:'smooth',block:'center'});
+  return ok;
+}
+
+function val(name){const el=$('input[name='+name+']:checked');return el?el.value:''}
+function buildPreview(){
+  const cliente=$('#cliente').value.trim(), sociedad=$('#sociedad').value.trim();
+  const tel=$('#tel').value.trim(), mailForm=$('#mailForm').value.trim();
+  const cuenta=$('#cuenta').value.trim();
+  const lic=val('lic'), serv=val('serv'), fast=val('fast'), bbdd=val('bbdd'), form=val('form'), precarga=val('precarga'), tipo=val('tipo');
+  const cecoBlocks=[...cecoList.querySelectorAll('.ceco')];
+  const cecos=cecoBlocks.map(b=>({
+    nombre:b.querySelector('[data-ck=nombre]').value.trim(),
+    propio:b.querySelector('[data-ck=libro]:checked').value==='propio',
+    share:(b.querySelector('[data-ck=share]')||{}).value||''
+  }));
+  const nLibros=cecos.filter(c=>c.propio).length;
+  const cecoRows=cecos.map(c=>'<li><span>'+c.nombre+'</span><span class="um">'+(c.propio?'Libro propio':'Comparte con '+c.share)+'</span></li>').join('');
+  const lleva=$('#lleva').value.trim(), comi=$('#comisionista').value.trim(), tags=$('#tags').value.trim();
+  const obs=$('#obs').value.trim(), holded=$('#holded').checked;
+
+  const subject='['+tipo+'] · '+sociedad+' · '+cuenta;
+
+  $('#previewBody').innerHTML=
+    '<div class="mail-meta">'+
+      '<div><span class="ml">Para:</span> soporte-altas@tspoonlab.com</div>'+
+      '<div><span class="ml">Asunto:</span> <span class="mail-subject">'+subject+'</span></div>'+
+    '</div>'+
+    '<div class="blk"><h4>Cliente</h4><dl class="kv">'+
+      '<dt>Nombre del cliente</dt><dd>'+cliente+'</dd>'+
+      '<dt>Sociedad</dt><dd>'+sociedad+'</dd>'+
+      '<dt>Teléfono</dt><dd>'+tel+'</dd>'+
+      '<dt>Mail formaciones</dt><dd>'+mailForm+'</dd>'+
+    '</dl></div>'+
+    '<div class="blk"><h4>Cuenta y configuración</h4><dl class="kv">'+
+      '<dt>Tipo de alta</dt><dd>'+tipo+'</dd>'+
+      '<dt>Nombre de cuenta</dt><dd>'+cuenta+'</dd>'+
+      '<dt>Licencia</dt><dd>'+lic+'</dd>'+
+      '<dt>Reconocimiento</dt><dd>'+serv+'</dd>'+
+      '<dt>tSpoonFast</dt><dd>'+fast+'</dd>'+
+      '<dt>Base de datos</dt><dd>'+bbdd+(bbdd==='No'?' — entra directa a Control':'')+'</dd>'+
+      '<dt>Formación</dt><dd>'+form+'</dd>'+
+      '<dt>Pre-carga</dt><dd>'+precarga+'</dd>'+
+    '</dl></div>'+
+    '<div class="blk"><h4>Centros de coste ('+cecos.length+') · '+nLibros+' libro'+(nLibros===1?'':'s')+'</h4>'+
+      '<ul class="ulist">'+cecoRows+'</ul></div>'+
+    '<div class="blk"><h4>Atribución</h4><dl class="kv">'+
+      '<dt>Cuenta original</dt><dd>'+lleva+'</dd>'+
+      (comi?'<dt>Comisionista</dt><dd>'+comi+'</dd>':'')+
+      (tags?'<dt>Tags</dt><dd>'+tags+'</dd>':'')+
+    '</dl></div>'+
+    '<div class="blk"><h4>Documentos adjuntos</h4><div class="att">'+
+      '<span>CSV: '+(files['CSV']||'—')+'</span>'+
+      '<span>Contrato: '+(files['Contrato']||'—')+'</span>'+
+      '<span>Presupuesto: '+(files['Presupuesto']||'—')+'</span>'+
+    '</div>'+
+    '<div style="margin-top:10px;font-size:13.5px;color:'+(holded?'#7fd1a0':'#e8c468')+'">'+
+      (holded?'✓ Usuarios cargados en Holded':'⚠ Pendiente: usuarios en Holded sin confirmar')+
+    '</div></div>'+
+    (obs?'<div class="blk"><h4>Observaciones</h4><div style="color:#dfe6ee;font-size:13.8px">'+obs.replace(/</g,'&lt;')+'</div></div>':'')+
+    '<button type="button" class="copy-btn" id="copyBtn">Copiar resumen como texto</button>';
+
+  $('#copyBtn').addEventListener('click',()=>{
+    const txt='ALTA tSpoonLab — '+subject+'\n\n'+
+'CLIENTE\n'+
+'- Nombre: '+cliente+'\n'+
+'- Sociedad: '+sociedad+'\n'+
+'- Teléfono: '+tel+'\n'+
+'- Mail formaciones: '+mailForm+'\n\n'+
+'CUENTA Y CONFIGURACIÓN\n'+
+'- Tipo de alta: '+tipo+'\n'+
+'- Nombre de cuenta: '+cuenta+'\n'+
+'- Licencia: '+lic+'\n'+
+'- Reconocimiento: '+serv+'\n'+
+'- tSpoonFast: '+fast+'\n'+
+'- Base de datos: '+bbdd+'\n'+
+'- Formación: '+form+'\n'+
+'- Pre-carga: '+precarga+'\n\n'+
+'CENTROS DE COSTE ('+cecos.length+') · '+nLibros+' libro(s)\n'+
+cecos.map(c=>'- '+c.nombre+': '+(c.propio?'libro propio':'comparte con '+c.share)).join('\n')+'\n\n'+
+'ATRIBUCIÓN\n'+
+'- Cuenta original: '+lleva+(comi?'\n- Comisionista: '+comi:'')+(tags?'\n- Tags: '+tags:'')+'\n\n'+
+'DOCUMENTOS\n'+
+'- CSV: '+(files['CSV']||'—')+'\n'+
+'- Contrato: '+(files['Contrato']||'—')+'\n'+
+'- Presupuesto: '+(files['Presupuesto']||'—')+'\n'+
+'- Usuarios en Holded: '+(holded?'Sí':'NO CONFIRMADO')+
+(obs?'\n\nOBSERVACIONES\n'+obs:'');
+    navigator.clipboard.writeText(txt).then(()=>{
+      const b=$('#copyBtn');b.textContent='✓ Copiado';setTimeout(()=>b.textContent='Copiar resumen como texto',1600);
+    });
+  });
+}
+
+$('#genBtn').addEventListener('click',()=>{
+  if(!validate()) return;
+  buildPreview();
+  const p=$('#preview');p.classList.add('show');
+  p.scrollIntoView({behavior:'smooth',block:'start'});
+});
+</script>
+</body>
+</html>
